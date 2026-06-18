@@ -6,6 +6,7 @@
 @theme {
   --color-paper: #faf8f4;
   --color-paper-deep: #f2efe8;
+  --color-surface: #ffffff;
   --color-ink: #1c1a17;
   --color-ink-soft: #56514a;
   --color-ink-faint: #8a847b;
@@ -19,12 +20,34 @@
   --radius-card: 14px;
 }
 
+/* Dark editorial palette — variable overrides cascade through the whole app.
+   :root.dark wins over the @theme :root defaults on equal-name tokens. */
+:root.dark {
+  --color-paper: #15130f;
+  --color-paper-deep: #1f1c17;
+  --color-surface: #221e19;
+  --color-ink: #f5f1ea;
+  --color-ink-soft: #b8b1a6;
+  --color-ink-faint: #837c70;
+  --color-line: #2d281f;
+  --color-accent: #f97316;
+  --color-accent-soft: #fb923c;
+}
+
 * {
   border-color: var(--color-line);
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Smooth theme transition */
+body,
+.editor-shell .ql-toolbar,
+.editor-shell .ql-container {
+  transition: background-color 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease;
 }
 
 body {
@@ -133,4 +156,21 @@ body {
 .editor-shell .ql-editor.ql-blank::before {
   color: var(--color-ink-faint);
   font-style: normal;
+}
+.editor-shell .ql-editor {
+  color: var(--color-ink);
+}
+
+/* Quill toolbar icons/labels in dark mode */
+:root.dark .editor-shell .ql-snow .ql-stroke {
+  stroke: var(--color-ink-soft);
+}
+:root.dark .editor-shell .ql-snow .ql-fill {
+  fill: var(--color-ink-soft);
+}
+:root.dark .editor-shell .ql-snow .ql-picker {
+  color: var(--color-ink-soft);
+}
+:root.dark .editor-shell .ql-snow .ql-picker-options {
+  background: var(--color-paper-deep);
 }

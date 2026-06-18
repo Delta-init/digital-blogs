@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { LogOut, PenLine, LayoutGrid, LogIn } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Navbar() {
   const router = useRouter();
@@ -50,6 +51,8 @@ export default function Navbar() {
           >
             Journal
           </Link>
+
+          <ThemeToggle />
 
           {ready && isAdmin ? (
             <>

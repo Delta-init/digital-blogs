@@ -146,7 +146,7 @@ export default function BlogForm({ mode, post }: Props) {
           onChange={(e) => setDescription(e.target.value)}
           rows={2}
           placeholder="A short summary shown on cards and previews."
-          className="w-full resize-none rounded-xl border border-[var(--color-line)] bg-white/60 px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-ink-faint)] focus:border-[var(--color-ink)]"
+          className="w-full resize-none rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-ink-faint)] focus:border-[var(--color-ink)]"
         />
       </Field>
 
@@ -160,7 +160,7 @@ export default function BlogForm({ mode, post }: Props) {
           value={tags}
           onChange={(e) => setTags(e.target.value)}
           placeholder="Markets, Research"
-          className="w-full rounded-xl border border-[var(--color-line)] bg-white/60 px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-ink-faint)] focus:border-[var(--color-ink)]"
+          className="w-full rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors placeholder:text-[var(--color-ink-faint)] focus:border-[var(--color-ink)]"
         />
       </Field>
 
@@ -169,7 +169,7 @@ export default function BlogForm({ mode, post }: Props) {
           <select
             value={authorId ?? ""}
             onChange={(e) => setAuthorId(e.target.value)}
-            className="rounded-xl border border-[var(--color-line)] bg-white/60 px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-ink)]"
+            className="rounded-xl border border-[var(--color-line)] bg-[var(--color-surface)] px-4 py-3 text-[15px] text-[var(--color-ink)] outline-none transition-colors focus:border-[var(--color-ink)]"
           >
             <option value="">Admin (default)</option>
             {authors.map((a) => (
@@ -196,7 +196,7 @@ export default function BlogForm({ mode, post }: Props) {
                 setNewAuthor({ ...newAuthor, name: e.target.value })
               }
               placeholder="Name"
-              className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm outline-none focus:border-[var(--color-ink)]"
+              className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-ink)]"
             />
             <input
               type="text"
@@ -205,7 +205,7 @@ export default function BlogForm({ mode, post }: Props) {
                 setNewAuthor({ ...newAuthor, profession: e.target.value })
               }
               placeholder="Profession"
-              className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm outline-none focus:border-[var(--color-ink)]"
+              className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-ink)]"
             />
             <input
               type="text"
@@ -214,7 +214,7 @@ export default function BlogForm({ mode, post }: Props) {
                 setNewAuthor({ ...newAuthor, link: e.target.value })
               }
               placeholder="Profile link (https://…)"
-              className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2.5 text-sm outline-none focus:border-[var(--color-ink)]"
+              className="rounded-lg border border-[var(--color-line)] bg-[var(--color-surface)] px-3 py-2.5 text-sm text-[var(--color-ink)] outline-none focus:border-[var(--color-ink)]"
             />
             <div className="sm:col-span-3">
               <button
