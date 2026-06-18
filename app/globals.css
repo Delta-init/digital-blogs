@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+   Design tokens — clean editorial (warm paper + ink + brick accent)
+----------------------------------------------------------------- */
+@theme {
+  --color-paper: #faf8f4;
+  --color-paper-deep: #f2efe8;
+  --color-ink: #1c1a17;
+  --color-ink-soft: #56514a;
+  --color-ink-faint: #8a847b;
+  --color-line: #e6e1d8;
+  --color-accent: #9a3412;
+  --color-accent-soft: #c2410c;
+
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 14px;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Subtle entrance animation */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ----------------------------------------------------------------
+   Rendered article content (HTML stored from the Quill editor)
+----------------------------------------------------------------- */
+.prose-article {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.85;
+}
+.prose-article > * + * { margin-top: 1.5rem; }
+.prose-article h1,
+.prose-article h2,
+.prose-article h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin-top: 2.5rem;
+}
+.prose-article h1 { font-size: 2rem; }
+.prose-article h2 { font-size: 1.6rem; }
+.prose-article h3 { font-size: 1.3rem; }
+.prose-article p { color: var(--color-ink-soft); }
+.prose-article a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-article strong { color: var(--color-ink); font-weight: 650; }
+.prose-article ul,
+.prose-article ol { padding-left: 1.5rem; color: var(--color-ink-soft); }
+.prose-article ul { list-style: disc; }
+.prose-article ol { list-style: decimal; }
+.prose-article li + li { margin-top: 0.4rem; }
+.prose-article blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--color-ink);
+}
+.prose-article img {
+  border-radius: var(--radius-card);
+  width: 100%;
+  height: auto;
+}
+.prose-article pre {
+  background: var(--color-ink);
+  color: #f5f5f5;
+  padding: 1.25rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.prose-article code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+/* ----------------------------------------------------------------
+   Quill editor — match the editorial look
+----------------------------------------------------------------- */
+.editor-shell .ql-toolbar {
+  border-color: var(--color-line) !important;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  background: var(--color-paper-deep);
+}
+.editor-shell .ql-container {
+  border-color: var(--color-line) !important;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
+  font-family: var(--font-sans) !important;
+  font-size: 1rem;
+  min-height: 320px;
+}
+.editor-shell .ql-editor {
+  min-height: 320px;
+  line-height: 1.75;
+}
+.editor-shell .ql-editor.ql-blank::before {
+  color: var(--color-ink-faint);
+  font-style: normal;
+}
